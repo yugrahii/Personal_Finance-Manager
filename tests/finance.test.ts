@@ -12,6 +12,7 @@ import {
   normalizeKhataEntries,
   sortKhataEntries,
 } from '../lib/financeHelpers';
+import { getInitials } from '../lib/format';
 import type { BudgetRule, Transaction } from '../lib/types';
 
 test('computes monthly summary and budget progress statuses', () => {
@@ -118,6 +119,9 @@ test('khata person ledger totals, legacy migration, due status, and reminder for
     'newest',
   );
   assert.deepEqual(sortedByNewest.map((item) => item.name), ['OlderOpen', 'RecentSettled']);
+  assert.equal(getInitials('Aishwary Patle'), 'AP');
+  assert.equal(getInitials('Rahul'), 'RA');
+  assert.equal(getInitials('  '), 'U');
 });
 
 test('parses CSV rows, normalizes dates, and maps transactions', () => {

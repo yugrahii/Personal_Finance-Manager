@@ -96,7 +96,7 @@ export default function Home() {
 
   const {
     transactions, entries, groups, groupExpenses, budgets, databaseStatus, authReady, authEnabled, authRequired,
-    isRefreshing, isInitialLoading, refreshData, saveTransactions, saveEntries, saveGroups, saveGroupExpenses, saveBudgets, restoreBackup,
+    userName, isRefreshing, isInitialLoading, refreshData, saveTransactions, saveEntries, saveGroups, saveGroupExpenses, saveBudgets, restoreBackup,
   } = useFinanceData(notify);
 
   useEffect(() => {
@@ -619,6 +619,7 @@ export default function Home() {
       <AppSidebar
         page={page}
         isOpen={menuOpen}
+        userName={userName}
         khataCount={entries.length}
         groupCount={groups.length}
         receivable={receivable}
@@ -630,6 +631,7 @@ export default function Home() {
       <main className="main min-h-screen ml-[246px] max-[1100px]:ml-[220px] max-[820px]:ml-0">
         <AppTopBar
           page={page}
+          userName={userName}
           databaseStatus={databaseStatus}
           darkMode={darkMode}
           showLogout={authEnabled}

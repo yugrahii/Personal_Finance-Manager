@@ -3,7 +3,7 @@
 import { ArrowLeftRight, BookUser, ChartNoAxesCombined, LayoutDashboard, Settings, UsersRound } from 'lucide-react';
 import { BrandMark } from '@/components/brand/BrandMark';
 import { Skeleton } from '@/components/shared/Skeleton';
-import { formatCurrency } from '@/lib/format';
+import { formatCurrency, getInitials } from '@/lib/format';
 import type { PageName } from '@/lib/types';
 
 const navigation = [
@@ -17,6 +17,7 @@ const navigation = [
 type Props = {
   page: PageName;
   isOpen: boolean;
+  userName: string;
   khataCount: number;
   groupCount: number;
   receivable: number;
@@ -26,7 +27,8 @@ type Props = {
   onClose: () => void;
 };
 
-export function AppSidebar({ page, isOpen, khataCount, groupCount, receivable, payable, isLoading = false, onNavigate, onClose }: Props) {
+export function AppSidebar({ page, isOpen, userName, khataCount, groupCount, receivable, payable, isLoading = false, onNavigate, onClose }: Props) {
+  const initials = getInitials(userName);
   const navigate = (target: PageName) => {
     onNavigate(target);
     onClose();
@@ -56,7 +58,7 @@ export function AppSidebar({ page, isOpen, khataCount, groupCount, receivable, p
       <div className="sidebar-bottom">
         <div className="secure-card"><span className="secure-dot" /><div>Just you & your money<small>Your records stay on your server.</small></div></div>
         <button type="button" className={`nav-item settings ${page === 'Settings' ? 'active' : ''}`} onClick={() => navigate('Settings')}><Settings size={17}/>Settings</button>
-        <div className="profile"><div className="avatar">AP</div><span>Aishwary Patle<small>Personal account</small></span></div>
+        <div className="profile"><div className="avatar">{initials}</div><span>{userName}<small>Personal account</small></span></div>
       </div>
     </aside>
   );

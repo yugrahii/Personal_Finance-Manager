@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, LogOut, Menu, Moon, RefreshCw, Settings, Sun } from 'lucide-react';
+import { getInitials } from '@/lib/format';
 import type { DatabaseStatus, PageName } from '@/lib/types';
 
 type Props = {
   page: PageName;
+  userName: string;
   databaseStatus: DatabaseStatus;
   darkMode: boolean;
   showLogout: boolean;
@@ -18,7 +20,8 @@ type Props = {
   onRefresh: () => void;
 };
 
-export function AppTopBar({ page, databaseStatus, darkMode, showLogout, isLoggingOut, isRefreshing, onToggleMenu, onToggleTheme, onOpenSettings, onLogout, onRefresh }: Props) {
+export function AppTopBar({ page, userName, databaseStatus, darkMode, showLogout, isLoggingOut, isRefreshing, onToggleMenu, onToggleTheme, onOpenSettings, onLogout, onRefresh }: Props) {
+  const initials = getInitials(userName);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const profileTriggerRef = useRef<HTMLButtonElement>(null);
@@ -76,13 +79,13 @@ export function AppTopBar({ page, databaseStatus, darkMode, showLogout, isLoggin
             aria-controls="profile-options-menu"
             onClick={() => setProfileMenuOpen((open) => !open)}
           >
-            AP
+            {initials}
           </button>
           {profileMenuOpen && (
             <div id="profile-options-menu" className="profile-dropdown" role="group" aria-label="Profile options">
               <div className="profile-dropdown-heading">
-                <span className="avatar">AP</span>
-                <span><b>Aishwary Patle</b><small>Personal account</small></span>
+                <span className="avatar">{initials}</span>
+                <span><b>{userName}</b><small>Personal account</small></span>
               </div>
               <button type="button" className="profile-dropdown-action" onClick={openSettings}>
                 <Settings size={16} /> Settings

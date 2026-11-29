@@ -43,6 +43,7 @@ export function useFinanceData(notify: Notify) {
   const [authReady, setAuthReady] = useState(false);
   const [authEnabled, setAuthEnabled] = useState(false);
   const [authRequired, setAuthRequired] = useState(false);
+  const [userName, setUserName] = useState(() => (process.env.NEXT_PUBLIC_USER_NAME || '').trim() || 'Personal Account');
   const [isRefreshing, setIsRefreshing] = useState(true);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
 
@@ -153,7 +154,12 @@ export function useFinanceData(notify: Notify) {
         const authResponse = await fetch('/api/auth');
         if (!authResponse.ok) throw new Error('Authentication check failed');
         const auth = await authResponse.json();
-        if (active) setAuthEnabled(auth.required);
+        if (active) {
+          setAuthEnabled(auth.required);
+          if (typeof auth.userName === 'string' && auth.userName.trim()) {
+            setUserName(auth.userName.trim());
+          }
+        }
         if (auth.required && !auth.authorized) {
           if (active) {
             setAuthRequired(true);
@@ -238,6 +244,6 @@ export function useFinanceData(notify: Notify) {
 
   return {
     transactions, entries, groups, groupExpenses, budgets, databaseStatus, authReady, authEnabled, authRequired,
-    isRefreshing, isInitialLoading, refreshData, saveTransactions, saveEntries, saveGroups, saveGroupExpenses, saveBudgets, restoreBackup,
+    userName, isRefreshing, isInitialLoading, refreshData, saveTransactions, saveEntries, saveGroups, saveGroupExpenses, saveBudgets, restoreBackup,
   };
 }
